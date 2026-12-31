@@ -1,0 +1,59 @@
+
+graph = {
+    1: [2, 3],
+    2: [4, 5],
+    3: [6, 7],
+    4: [8, 9],
+    5: [10],
+    6: [],
+    7: [],
+    8: [],
+    9: [],
+    10: []
+}
+
+# BFS
+visited = []
+queue = [1]
+
+while queue:
+    node = queue.pop(0)
+
+    if node not in visited:
+        visited.append(node)
+        queue.extend(graph[node])
+
+print("BFS Traversal:", visited)
+
+# DFS
+visited = []
+
+def dfs(node):
+    if node not in visited:
+        visited.append(node)
+        for i in graph[node]:
+            dfs(i)
+
+dfs(1)
+print("DFS Traversal:", visited)
+import networkx as nx
+import matplotlib.pyplot as plt
+
+G = nx.DiGraph()
+
+for node in graph:
+    for neighbour in graph[node]:
+        G.add_edge(node, neighbour)
+
+G.add_nodes_from(graph.keys())
+
+pos = nx.spring_layout(G, seed=10)
+
+nx.draw(G, pos, with_labels=True,
+        node_color="skyblue",
+        node_size=1500,
+        font_size=12,
+        arrows=True)
+
+plt.title("BFS and DFS Graph")
+plt.show()
